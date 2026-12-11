@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-202055-2B8D-WallSunSunPrimeExistence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F_0=0$, $F_1=1$, and $F_{n+2}=F_{n+1}+F_n$ for $n\\ge 0$. For each positive integer $m$, the Pisano period $\\pi(m)$ is the least positive integer $k$ such that $F_{n+k}\\equiv F_n\\pmod{m}$ for every $n\\ge 0$.\n\nDoes there exist a prime $p$ such that $\\pi(p)=\\pi(p^2)$?",
+          "title": "Existence of a Wall–Sun–Sun prime",
+          "value": "This asks whether lifting the Fibonacci recurrence from a prime modulus to its square can preserve its least positive period."
+        },
+        "zh": {
+          "statement": "设 $F_0=0$、$F_1=1$，且对所有 $n\\ge 0$ 有 $F_{n+2}=F_{n+1}+F_n$。对每个正整数 $m$，Pisano 周期 $\\pi(m)$ 是使得对所有 $n\\ge 0$ 都有 $F_{n+k}\\equiv F_n\\pmod{m}$ 的最小正整数 $k$。\n\n是否存在素数 $p$ 使得 $\\pi(p)=\\pi(p^2)$？",
+          "title": "Wall–Sun–Sun 素数的存在性",
+          "value": "这个问题考察斐波那契递推的模数从素数提升到其平方时，最小正周期能否保持相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "D. D. Wall"
+        ],
+        "locator": "Shi and coauthors, revision two, introduction, pages one and two. The second page poses the question and attributes it to Wall. Wall's original article is reference thirty-one.",
+        "path": "README.md",
+        "prior_credit": "D. D. Wall posed the question in 1960. Minjia Shi, Xuan Wang, Zakariae Bouazzaoui, Jon-Lark Kim and Patrick Solé restate it in their 2026 introduction.",
+        "revision": "779b49f486d4225aba45ddde7ac583b2f63aee90",
+        "sha256": "1e3aeb627ee40df2bc0935c1dc617cd1dd973fec8206e7b251716c099febe76a"
+      },
+      "state": "preparing",
+      "target_digest": "67029cac1e6830c26a9a7de1ce809af7744b0b7ae8d32b2718f5128e6fa4ef31"
+    }
+  }
 }
