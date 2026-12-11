@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F_0=0$, $F_1=1$, and $F_{n+2}=F_{n+1}+F_n$ for $n\\ge 0$.",
+      "id": "fibonacci-sequence",
+      "lean_fragment": "∀ n : ℕ, Nat.fib (n + k) % m = Nat.fib n % m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $m$, the Pisano period $\\pi(m)$ is the least positive integer $k$ such that $F_{n+k}\\equiv F_n\\pmod{m}$ for every $n\\ge 0$.",
+      "id": "pisano-period",
+      "lean_fragment": "  let pisanoPeriod (m : ℕ) : ℕ :=\n    sInf {k : ℕ | 0 < k ∧ ∀ n : ℕ, Nat.fib (n + k) % m = Nat.fib n % m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The prime variable ranges over all natural-number primes, including $2$ and $5$.",
+      "id": "prime-domain",
+      "lean_fragment": "∃ p : ℕ, Nat.Prime p ∧ pisanoPeriod p = pisanoPeriod (p ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a prime $p$ such that $\\pi(p)=\\pi(p^2)$?",
+      "id": "existence-with-equal-periods",
+      "lean_fragment": "∃ p : ℕ, Nat.Prime p ∧ pisanoPeriod p = pisanoPeriod (p ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-779b49f486d4225aba45ddde7ac583b2f63aee90",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the ordinary Fibonacci recurrence and compares its least positive Pisano periods at a prime and at the square of that same prime, ranging over every natural-number prime.",
+      "credit": "D. D. Wall posed the question in his 1960 article Fibonacci Series Modulo m, as attributed in the introduction of the second revision by Minjia Shi, Xuan Wang, Zakariae Bouazzaoui, Jon-Lark Kim and Patrick Solé.",
+      "motivation": "When the Fibonacci recurrence is reduced modulo a prime and then modulo its square, the least positive period may change. Wall asked whether any prime leaves the period unchanged.",
+      "statement": "Let $F_0=0$, $F_1=1$, and $F_{n+2}=F_{n+1}+F_n$ for $n\\ge 0$. For each positive integer $m$, the Pisano period $\\pi(m)$ is the least positive integer $k$ such that $F_{n+k}\\equiv F_n\\pmod{m}$ for every $n\\ge 0$.\n\nDoes there exist a prime $p$ such that $\\pi(p)=\\pi(p^2)$?",
+      "title": "Existence of a Wall–Sun–Sun prime"
+    },
+    "zh": {
+      "contribution": "形式化固定经典斐波那契递推，遍历自然数中的全部素数，比较同一素数及其平方作为模数时的最小正 Pisano 周期。",
+      "credit": "D. D. Wall 在一九六零年的《模整数的斐波那契数列》中提出此问。Minjia Shi、Xuan Wang、Zakariae Bouazzaoui、Jon-Lark Kim 和 Patrick Solé 在第二版引言中重述此问并注明出处。",
+      "motivation": "斐波那契递推的模数从素数提升到同一个素数的平方时，最小正周期可能改变。Wall 问是否存在素数让这个周期保持相等。",
+      "statement": "设 $F_0=0$、$F_1=1$，且对所有 $n\\ge 0$ 有 $F_{n+2}=F_{n+1}+F_n$。对每个正整数 $m$，Pisano 周期 $\\pi(m)$ 是使得对所有 $n\\ge 0$ 都有 $F_{n+k}\\equiv F_n\\pmod{m}$ 的最小正整数 $k$。\n\n是否存在素数 $p$ 使得 $\\pi(p)=\\pi(p^2)$？",
+      "title": "Wall–Sun–Sun 素数的存在性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-202055-2B8D-WallSunSunPrimeExistence",
+  "review_scope": {
+    "boundary_cases": "The index starts at zero and the quantified prime domain includes two and five. For modulus one the period definition gives one, while all moduli used in the claim exceed one.",
+    "correspondence": {
+      "conclusion": "The question becomes the existence of one prime whose Pisano period equals the period at its square. A proof of the proposition would supply such a prime.",
+      "correspondence": "A shift preserves the Fibonacci sequence modulo the chosen positive modulus exactly when the two remainders agree at each natural index. The natural infimum of the positive shifts therefore gives the paper’s period.",
+      "definitions": "Nat.fib supplies the two initial values and the classical recurrence. The natural infimum selects the least positive shift preserving all residues.",
+      "hypotheses": "The modulus in the period definition is positive. Its only uses in the proposition come from a natural prime and that prime’s square, which are both positive.",
+      "reviewer": "site-review-hmxo9b6KVWFybc4qmQ_XPN5RahrlU33iJAWPEOK8TWY",
+      "scope": "The question concerns the fixed classical recurrence and ranges over all natural primes. The infinitude conjecture and the classification of codes from fundamental units are separately located in the paper.",
+      "source_statement": "Section One of Shi and coauthors, revision two, defines the classical Fibonacci period on page one and restates Wall’s prime-existence question on page two."
+    },
+    "dependencies": "The frozen file imports Mathlib for Nat.fib, Nat.Prime, natural remainders and the natural infimum. The paper identifies the ordinary Fibonacci recurrence before discussing generalized recurrences.",
+    "domains": "Indices and candidate shifts are natural numbers, the shifts are required to be positive, and the moduli appearing in the claim are a natural prime and its square.",
+    "nonvacuity": "For a positive modulus the map sending a consecutive pair to its successor permutes a finite set of residue pairs. Its inverse recovers the previous first entry by subtraction, so the initial pair has a positive return time.",
+    "preparer": "site-publication-779b49f486d4225aba45ddde7ac583b2f63aee90",
+    "reviewer": "site-review-hmxo9b6KVWFybc4qmQ_XPN5RahrlU33iJAWPEOK8TWY",
+    "source_sha256": "1e3aeb627ee40df2bc0935c1dc617cd1dd973fec8206e7b251716c099febe76a",
+    "target_digest": "67029cac1e6830c26a9a7de1ce809af7744b0b7ae8d32b2718f5128e6fa4ef31"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "D. D. Wall"
+    ],
+    "locator": "Shi and coauthors, revision two, introduction, pages one and two. The second page poses the question and attributes it to Wall. Wall's original article is reference thirty-one.",
+    "path": "README.md",
+    "prior_credit": "D. D. Wall posed the question in 1960. Minjia Shi, Xuan Wang, Zakariae Bouazzaoui, Jon-Lark Kim and Patrick Solé restate it in their 2026 introduction.",
+    "revision": "779b49f486d4225aba45ddde7ac583b2f63aee90",
+    "sha256": "1e3aeb627ee40df2bc0935c1dc617cd1dd973fec8206e7b251716c099febe76a"
+  },
+  "source_digest": "1e3aeb627ee40df2bc0935c1dc617cd1dd973fec8206e7b251716c099febe76a",
+  "sources": {
+    "README.md": {
+      "sha256": "1e3aeb627ee40df2bc0935c1dc617cd1dd973fec8206e7b251716c099febe76a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let pisanoPeriod (m : ℕ) : ℕ :=\n    sInf {k : ℕ | 0 < k ∧ ∀ n : ℕ, Nat.fib (n + k) % m = Nat.fib n % m}\n  ∃ p : ℕ, Nat.Prime p ∧ pisanoPeriod p = pisanoPeriod (p ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "67029cac1e6830c26a9a7de1ce809af7744b0b7ae8d32b2718f5128e6fa4ef31"
+  },
+  "target_id": "proposition"
+}

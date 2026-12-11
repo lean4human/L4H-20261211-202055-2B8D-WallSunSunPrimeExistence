@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source’s forward recurrence applies at index zero, and the Lean periodicity comparison explicitly quantifies over index zero.",
+      "clause": "fibonacci-sequence",
+      "conclusion": "The two residues in the Lean fragment use that same fixed sequence, both at the shifted index and at the original index.",
+      "definitions": "Mathlib’s Nat.fib starts with zero and one and gives each later term as the sum of the two preceding terms.",
+      "dependencies": "The Fibonacci sequence comes from Mathlib. The equivalent backward indexing in the paper is on page one of the introduction.",
+      "hypotheses": "The initial values fix a single sequence before choosing the modulus or the prime. They are built into Nat.fib.",
+      "nonvacuity": "The initial data and recurrence determine a Fibonacci value at every natural index, so each of the residue comparisons has a defined input.",
+      "quantifiers": "The source recurrence holds for every index from two onward, which is the same indexing as a two-step forward recurrence at every natural index.",
+      "scope_and_credit": "This clause uses the classical sequence in the opening paragraph of Shi and coauthors. Wall’s question on the next page concerns that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition on the shift excludes zero and the index condition includes zero. The convention also gives period one when the modulus is one.",
+      "clause": "pisano-period",
+      "conclusion": "The resulting value is the least positive shift preserving every Fibonacci residue, the Pisano period defined in the paper and stated in the frozen manuscript.",
+      "definitions": "Equality of natural remainders is congruence modulo the positive modulus. The natural infimum selects the minimum of the nonempty set of positive shifts.",
+      "dependencies": "This clause uses natural residues and the natural infimum from Mathlib. Period existence follows from the invertibility of the Fibonacci update on pairs.",
+      "hypotheses": "The positivity condition on the shift is explicit. A prime and its square supply the positive moduli used in the two applications of this definition.",
+      "nonvacuity": "The Fibonacci update permutes the finite set of residue pairs for each positive modulus, so a positive return of the initial pair supplies a shift in the set.",
+      "quantifiers": "For each positive modulus the definition ranges over positive shifts and requires agreement for every natural index, in the order specified by the manuscript.",
+      "scope_and_credit": "Page one of Shi and coauthors gives the period for the classical sequence modulo every positive integer. The later polynomial order constructions have their own domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two and five are natural primes and remain in the stated domain. Their squares are positive and the period definition applies to them.",
+      "clause": "prime-domain",
+      "conclusion": "The same prime witness supplies the first modulus and its square supplies the second modulus.",
+      "definitions": "Nat.Prime expresses primality over the natural numbers and implies that the prime is greater than one.",
+      "dependencies": "The predicate is Mathlib’s Nat.Prime. The original question as restated on page two quantifies over a prime without a further condition.",
+      "hypotheses": "Primality is the full restriction on the witness in the manuscript. There is no oddness or coprimality hypothesis.",
+      "nonvacuity": "Natural primes exist and each provides two positive moduli with defined periods. Candidate admissibility is separate from the required equality.",
+      "quantifiers": "The prime predicate is inside a single existential over the natural numbers, so the search includes every natural prime.",
+      "scope_and_credit": "This prime domain follows Wall’s question on page two. The odd-prime and divisibility conditions in the later quadratic-field criterion belong to that theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sides have defined positive periods for every prime, including two and five. The target places no finite upper bound on candidate primes.",
+      "clause": "existence-with-equal-periods",
+      "conclusion": "The frozen proposition states the affirmative answer to Wall’s question. Its negation would say that every prime fails the period equality.",
+      "definitions": "Each occurrence of the local Pisano period uses the same definition. The second occurrence evaluates it at the square of the first modulus.",
+      "dependencies": "The two sides refer to the local period definition and to the natural square. The statement requires no quadratic-field or coding-theoretic assumptions.",
+      "hypotheses": "The question assumes only that the candidate is prime and uses the standard initial data of the Fibonacci sequence on both sides.",
+      "nonvacuity": "Both periods come from nonempty sets of positive shifts for every prime candidate, so the equality cannot result from assigning a value to an empty set of periods.",
+      "quantifiers": "The outer existential asks for one natural number satisfying primality and equality of the two periods. The two periods share that witness.",
+      "scope_and_credit": "Wall is the proposer as credited on page two of Shi and coauthors and in their reference thirty-one. The infinitude conjecture is separately reported in the same paragraph.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ca9897261b0c0d29012b6c7cdaadf6a5f19df671bf386fc9100300aceea01ea4",
+  "repository": "lean4human/L4H-20261211-202055-2B8D-WallSunSunPrimeExistence",
+  "reviewer_operation": "site-review-hmxo9b6KVWFybc4qmQ_XPN5RahrlU33iJAWPEOK8TWY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses cover the fixed Fibonacci sequence, the least positive residue period at every positive modulus, the full natural prime domain and the existential equality for a prime and its square. The statement and assumptions appear in the frozen manuscript and correspond to pages one and two of Shi and coauthors, revision two. Page two attributes the question to Wall and reference thirty-one gives the original publication. The later infinitude conjecture, the arithmetic criterion and the cyclic-code classification concern separately identified claims.",
+  "source_digest": "1e3aeb627ee40df2bc0935c1dc617cd1dd973fec8206e7b251716c099febe76a",
+  "target_id": "proposition"
+}
