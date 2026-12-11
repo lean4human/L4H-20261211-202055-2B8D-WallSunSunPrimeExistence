@@ -24,6 +24,30 @@
           "value": "这个问题考察斐波那契递推的模数从素数提升到其平方时，最小正周期能否保持相同。"
         }
       },
+      "review": {
+        "boundary_cases": "The index starts at zero and the quantified prime domain includes two and five. For modulus one the period definition gives one, while all moduli used in the claim exceed one.",
+        "correspondence": {
+          "conclusion": "The question becomes the existence of one prime whose Pisano period equals the period at its square. A proof of the proposition would supply such a prime.",
+          "correspondence": "A shift preserves the Fibonacci sequence modulo the chosen positive modulus exactly when the two remainders agree at each natural index. The natural infimum of the positive shifts therefore gives the paper’s period.",
+          "definitions": "Nat.fib supplies the two initial values and the classical recurrence. The natural infimum selects the least positive shift preserving all residues.",
+          "hypotheses": "The modulus in the period definition is positive. Its only uses in the proposition come from a natural prime and that prime’s square, which are both positive.",
+          "reviewer": "site-review-hmxo9b6KVWFybc4qmQ_XPN5RahrlU33iJAWPEOK8TWY",
+          "scope": "The question concerns the fixed classical recurrence and ranges over all natural primes. The infinitude conjecture and the classification of codes from fundamental units are separately located in the paper.",
+          "source_statement": "Section One of Shi and coauthors, revision two, defines the classical Fibonacci period on page one and restates Wall’s prime-existence question on page two."
+        },
+        "dependencies": "The frozen file imports Mathlib for Nat.fib, Nat.Prime, natural remainders and the natural infimum. The paper identifies the ordinary Fibonacci recurrence before discussing generalized recurrences.",
+        "domains": "Indices and candidate shifts are natural numbers, the shifts are required to be positive, and the moduli appearing in the claim are a natural prime and its square.",
+        "evidence": {
+          "audit_sha256": "40e976ad2b757b350c727cef9c08d870674297ee6a7fc471fcb99b7f67243f27",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ca9897261b0c0d29012b6c7cdaadf6a5f19df671bf386fc9100300aceea01ea4"
+        },
+        "nonvacuity": "For a positive modulus the map sending a consecutive pair to its successor permutes a finite set of residue pairs. Its inverse recovers the previous first entry by subtraction, so the initial pair has a positive return time.",
+        "preparer": "site-publication-779b49f486d4225aba45ddde7ac583b2f63aee90",
+        "reviewer": "site-review-hmxo9b6KVWFybc4qmQ_XPN5RahrlU33iJAWPEOK8TWY",
+        "source_sha256": "1e3aeb627ee40df2bc0935c1dc617cd1dd973fec8206e7b251716c099febe76a",
+        "target_digest": "67029cac1e6830c26a9a7de1ce809af7744b0b7ae8d32b2718f5128e6fa4ef31"
+      },
       "source": {
         "authors": [
           "D. D. Wall"
@@ -34,7 +58,7 @@
         "revision": "779b49f486d4225aba45ddde7ac583b2f63aee90",
         "sha256": "1e3aeb627ee40df2bc0935c1dc617cd1dd973fec8206e7b251716c099febe76a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "67029cac1e6830c26a9a7de1ce809af7744b0b7ae8d32b2718f5128e6fa4ef31"
     }
   }
